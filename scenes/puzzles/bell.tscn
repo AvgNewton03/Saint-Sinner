@@ -1,0 +1,22 @@
+[gd_scene format=3 uid="uid://bymfbu5ly1wi3"]
+
+[ext_resource type="Script" uid="uid://cbiybc8e35tbe" path="res://scripts/bell.gd" id="1"]
+[ext_resource type="Texture2D" uid="uid://c2ijvivkfpm7y" path="res://assets/bell_placeholder.png" id="2"]
+
+[sub_resource type="CircleShape2D" id="Zone"]
+radius = 28.0
+
+[node name="Bell" type="Node2D" unique_id=1316325619]
+script = ExtResource("1")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=124632711]
+texture = ExtResource("2")
+offset = Vector2(0, -32)
+
+[node name="InteractZone" type="Area2D" parent="." unique_id=509758704]
+collision_layer = 4
+collision_mask = 0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="InteractZone" unique_id=1791544815]
+position = Vector2(0, -12)
+shape = SubResource("Zone")

@@ -1,0 +1,30 @@
+[gd_scene format=3 uid="uid://dngiu26cm1xkm"]
+
+[ext_resource type="Script" uid="uid://dautqvgn0adkc" path="res://scripts/guard.gd" id="1"]
+[ext_resource type="Texture2D" uid="uid://cd5s5iv4rjoid" path="res://assets/guard_placeholder.png" id="2"]
+
+[sub_resource type="RectangleShape2D" id="Body"]
+size = Vector2(28, 14)
+
+[sub_resource type="CircleShape2D" id="Hurt"]
+radius = 22.0
+
+[node name="Guard" type="CharacterBody2D" unique_id=1107260081]
+collision_layer = 2
+motion_mode = 1
+script = ExtResource("1")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1776979655]
+texture = ExtResource("2")
+offset = Vector2(0, -32)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1622824800]
+position = Vector2(0, -7)
+shape = SubResource("Body")
+
+[node name="Hurt" type="Area2D" parent="." unique_id=1492604134]
+collision_layer = 0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Hurt" unique_id=1592981350]
+position = Vector2(0, -20)
+shape = SubResource("Hurt")

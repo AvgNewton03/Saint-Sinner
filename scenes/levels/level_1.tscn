@@ -1,0 +1,103 @@
+[gd_scene format=4 uid="uid://d32ji4vw5klyg"]
+
+[ext_resource type="Script" uid="uid://bojth36twnk7b" path="res://scripts/brazier_puzzle.gd" id="r1"]
+[ext_resource type="PackedScene" path="res://scenes/puzzles/brazier.tscn" id="r2"]
+[ext_resource type="PackedScene" path="res://scenes/puzzles/lever.tscn" id="r3"]
+[ext_resource type="PackedScene" path="res://scenes/objects/shard.tscn" id="r4"]
+[ext_resource type="PackedScene" path="res://scenes/objects/door.tscn" id="r5"]
+[ext_resource type="PackedScene" path="res://scenes/objects/note.tscn" id="r6"]
+[ext_resource type="PackedScene" path="res://scenes/player/player.tscn" id="r7"]
+[ext_resource type="PackedScene" path="res://scenes/player/santa.tscn" id="r8"]
+[ext_resource type="TileSet" uid="uid://dmoy5eqlxse5j" path="res://assets/tileset.tres" id="r9"]
+[ext_resource type="Script" uid="uid://dy03ff3bnx7h5" path="res://scripts/level.gd" id="r10"]
+[ext_resource type="PackedScene" path="res://scenes/ui/hud.tscn" id="r11"]
+
+[node name="Level1" type="Node2D" unique_id=111767097]
+script = ExtResource("r10")
+
+[node name="World" type="Node2D" parent="." unique_id=488789294]
+y_sort_enabled = true
+
+[node name="Floor" type="TileMapLayer" parent="World" unique_id=2055303713]
+z_index = -1
+tile_map_data = PackedByteArray("AAAHAAAAAAAAAAAAAAABAAEAAAAHAAAAAAACAAEAAAAHAAAAAAADAAEAAAAHAAAAAAAEAAEAAAAHAAAAAAAFAAEAAAAHAAAAAAAGAAEAAAAHAAAAAAAHAAEAAAAHAAAAAAAIAAEAAAAHAAAAAAAJAAEAAAAHAAAAAAAKAAEAAAAHAAAAAAALAAEAAAAHAAAAAAAMAAEAAAAHAAAAAAANAAEAAAAHAAAAAAABAAIAAAABAAAAAAACAAIAAAACAAAAAAADAAIAAAABAAAAAAAEAAIAAAABAAAAAAAFAAIAAAAAAAAAAAAGAAIAAAAFAAAAAAAHAAIAAAAFAAAAAAAIAAIAAAAFAAAAAAAJAAIAAAADAAAAAAAKAAIAAAACAAAAAAALAAIAAAAGAAAAAAAMAAIAAAABAAAAAAANAAIAAAAAAAAAAAABAAMAAAAAAAAAAAACAAMAAAAAAAAAAAADAAMAAAABAAAAAAAEAAMAAAAAAAAAAAAFAAMAAAABAAAAAAAGAAMAAgAAAAAAAAAHAAMAAgABAAAAAAAIAAMAAgACAAAAAAAJAAMAAAAAAAAAAAAKAAMAAAAAAAAAAAALAAMAAAABAAAAAAAMAAMAAAAAAAAAAAANAAMAAAAAAAAAAAABAAQAAAABAAAAAAACAAQAAAAAAAAAAAADAAQAAAAAAAAAAAAEAAQAAAAAAAAAAAAFAAQAAAACAAAAAAAGAAQAAgAAAAEAAAAHAAQAAgABAAEAAAAIAAQAAgACAAEAAAAJAAQAAAACAAAAAAAKAAQAAAACAAAAAAALAAQAAAABAAAAAAAMAAQAAAAAAAAAAAANAAQAAAABAAAAAAABAAUAAAAAAAAAAAACAAUAAAAAAAAAAAADAAUAAAACAAAAAAAEAAUAAAACAAAAAAAFAAUAAAAGAAAAAAAGAAUAAgAAAAIAAAAHAAUAAgABAAIAAAAIAAUAAgACAAIAAAAJAAUAAAACAAAAAAAKAAUAAAABAAAAAAALAAUAAAAAAAAAAAAMAAUAAAAAAAAAAAANAAUAAAAAAAAAAAABAAYAAAAEAAAAAAACAAYAAAABAAAAAAADAAYAAAABAAAAAAAEAAYAAAAAAAAAAAAFAAYAAAACAAAAAAAGAAYAAAABAAAAAAAHAAYAAAAAAAAAAAAIAAYAAAABAAAAAAAJAAYAAAAAAAAAAAAKAAYAAAABAAAAAAALAAYAAAAGAAAAAAAMAAYAAAADAAAAAAANAAYAAAAEAAAAAAA=")
+tile_set = ExtResource("r9")
+
+[node name="Walls" type="TileMapLayer" parent="World" unique_id=404533788]
+y_sort_enabled = true
+tile_map_data = PackedByteArray("AAAAAAAAAQAFAAAAAAABAAAAAQAAAAAAAAACAAAAAQAHAAAAAAADAAAAAQACAAAAAAAEAAAAAQAIAAAAAAAFAAAAAQAGAAAAAAAGAAAAAQAKAAAAAAAIAAAAAQAKAAAAAAAJAAAAAQAJAAAAAAAKAAAAAQAEAAAAAAALAAAAAQAIAAAAAAAMAAAAAQAHAAAAAAANAAAAAQALAAAAAAAOAAAAAQAFAAAAAAAAAAEAAQAFAAAAAAAOAAEAAQAFAAAAAAAAAAIAAQAFAAAAAAAOAAIAAQAFAAAAAAAAAAMAAQAFAAAAAAAOAAMAAQAFAAAAAAAAAAQAAQAFAAAAAAAOAAQAAQAFAAAAAAAAAAUAAQAFAAAAAAAOAAUAAQAFAAAAAAAAAAYAAQAFAAAAAAAOAAYAAQAFAAAAAAAAAAcAAQAFAAAAAAABAAcAAQAAAAAAAAACAAcAAQAAAAAAAAADAAcAAQABAAAAAAAEAAcAAQADAAAAAAAFAAcAAQAAAAAAAAAGAAcAAQABAAAAAAAHAAcAAQAAAAAAAAAIAAcAAQADAAAAAAAJAAcAAQABAAAAAAAKAAcAAQAAAAAAAAALAAcAAQAAAAAAAAAMAAcAAQADAAAAAAANAAcAAQAAAAAAAAAOAAcAAQAFAAAAAAA=")
+tile_set = ExtResource("r9")
+
+[node name="Braziers" type="Node2D" parent="World" unique_id=2135766514]
+y_sort_enabled = true
+script = ExtResource("r1")
+chains = Array[String](["1,2", "0,2,4", "1,3,4", "1,2,4", "1,2,3"])
+
+[node name="Lamp0" parent="World/Braziers" unique_id=648631893 instance=ExtResource("r2")]
+position = Vector2(160, 188)
+lit = true
+
+[node name="Lamp1" parent="World/Braziers" unique_id=941880560 instance=ExtResource("r2")]
+position = Vector2(288, 188)
+id = 1
+
+[node name="Lamp2" parent="World/Braziers" unique_id=2145043419 instance=ExtResource("r2")]
+position = Vector2(672, 188)
+id = 2
+lit = true
+
+[node name="Lamp3" parent="World/Braziers" unique_id=2051198336 instance=ExtResource("r2")]
+position = Vector2(800, 188)
+id = 3
+
+[node name="Lamp4" parent="World/Braziers" unique_id=1031362495 instance=ExtResource("r2")]
+position = Vector2(480, 188)
+id = 4
+lit = true
+
+[node name="Lever0" parent="World/Braziers" unique_id=577209504 instance=ExtResource("r3")]
+position = Vector2(224, 380)
+
+[node name="Lever1" parent="World/Braziers" unique_id=681330710 instance=ExtResource("r3")]
+position = Vector2(736, 380)
+id = 1
+
+[node name="Lever2" parent="World/Braziers" unique_id=142083699 instance=ExtResource("r3")]
+position = Vector2(352, 444)
+id = 2
+
+[node name="Lever3" parent="World/Braziers" unique_id=935602438 instance=ExtResource("r3")]
+position = Vector2(608, 444)
+id = 3
+
+[node name="Lever4" parent="World/Braziers" unique_id=147165415 instance=ExtResource("r3")]
+position = Vector2(864, 252)
+id = 4
+
+[node name="Shard" parent="World" unique_id=622279042 node_paths=PackedStringArray("hidden_until") instance=ExtResource("r4")]
+position = Vector2(480, 316)
+hidden_until = NodePath("../Braziers")
+
+[node name="Door" parent="World" unique_id=1262365604 node_paths=PackedStringArray("requirements") instance=ExtResource("r5")]
+position = Vector2(480, 64)
+requirements = [NodePath("../Shard")]
+lockpick_pins = 4
+lockpick_zone = 40.0
+lockpick_speed = 0.95
+next_scene = "res://scenes/levels/level_2.tscn"
+
+[node name="NoteFlames" parent="World" unique_id=886138857 instance=ExtResource("r6")]
+position = Vector2(96, 316)
+text = "Burnt parchment: \"Every lever is chained to more than one flame. Pull one and watch which flames answer - that is its chain. Only one set of levers sets all five alight.\""
+
+[node name="NoteDoor" parent="World" unique_id=1320990834 instance=ExtResource("r6")]
+position = Vector2(864, 380)
+text = "\"Even with the seal broken, the gatehouse lock has four pins. Steady hands, thief.\""
+
+[node name="Player" parent="World" unique_id=1610397963 instance=ExtResource("r7")]
+position = Vector2(480, 444)
+
+[node name="Santa" parent="World" unique_id=290969837 instance=ExtResource("r8")]
+position = Vector2(416, 444)
+
+[node name="HUD" parent="." unique_id=1588971087 instance=ExtResource("r11")]

@@ -1,0 +1,11 @@
+[gd_scene format=3 uid="uid://c30h3dded70ia"]
+
+[ext_resource type="Script" uid="uid://46lb3akvcg4o" path="res://scripts/brazier.gd" id="1"]
+[ext_resource type="Texture2D" uid="uid://dvwsgm1lvvg3w" path="res://assets/lamp_off.png" id="2"]
+
+[node name="Brazier" type="Node2D" unique_id=104203393]
+script = ExtResource("1")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1224417922]
+texture = ExtResource("2")
+offset = Vector2(0, -32)

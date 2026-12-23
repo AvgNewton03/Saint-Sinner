@@ -1,0 +1,23 @@
+[gd_scene format=3 uid="uid://dl62jy57dyks"]
+
+[ext_resource type="Script" uid="uid://jsgx4picnies" path="res://scripts/reset_lever.gd" id="1"]
+[ext_resource type="Texture2D" uid="uid://byl6okxljoo8s" path="res://assets/lever_placeholder.png" id="2"]
+
+[sub_resource type="CircleShape2D" id="Zone"]
+radius = 28.0
+
+[node name="ResetLever" type="Node2D" unique_id=1589438067 groups=["reset_lever"]]
+script = ExtResource("1")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=415835606]
+modulate = Color(0.55, 0.75, 1, 1)
+texture = ExtResource("2")
+offset = Vector2(0, -32)
+
+[node name="InteractZone" type="Area2D" parent="." unique_id=914767182]
+collision_layer = 4
+collision_mask = 0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="InteractZone" unique_id=2104657771]
+position = Vector2(0, -12)
+shape = SubResource("Zone")

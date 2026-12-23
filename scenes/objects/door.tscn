@@ -1,0 +1,48 @@
+[gd_scene format=3 uid="uid://fgnfgviu0oma"]
+
+[ext_resource type="Script" uid="uid://bntrnx8pik1ps" path="res://scripts/door.gd" id="1"]
+[ext_resource type="Texture2D" uid="uid://d3vmsi1ewvqlo" path="res://assets/floor.png" id="2"]
+
+[sub_resource type="AtlasTexture" id="Open"]
+atlas = ExtResource("2")
+region = Rect2(0, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="Closed"]
+atlas = ExtResource("2")
+region = Rect2(576, 0, 64, 64)
+
+[sub_resource type="RectangleShape2D" id="Block"]
+size = Vector2(64, 64)
+
+[sub_resource type="CircleShape2D" id="Interact"]
+radius = 40.0
+
+[sub_resource type="RectangleShape2D" id="Exit"]
+size = Vector2(48, 24)
+
+[node name="Door" type="StaticBody2D" unique_id=800909726]
+script = ExtResource("1")
+open_texture = SubResource("Open")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1889931970]
+texture = SubResource("Closed")
+offset = Vector2(0, -32)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=808712836]
+position = Vector2(0, -32)
+shape = SubResource("Block")
+
+[node name="InteractZone" type="Area2D" parent="." unique_id=645705280]
+collision_layer = 4
+collision_mask = 0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="InteractZone" unique_id=1116421898]
+position = Vector2(0, 8)
+shape = SubResource("Interact")
+
+[node name="ExitZone" type="Area2D" parent="." unique_id=917008487]
+collision_layer = 0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="ExitZone" unique_id=626989302]
+position = Vector2(0, -40)
+shape = SubResource("Exit")

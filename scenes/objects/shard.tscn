@@ -1,0 +1,19 @@
+[gd_scene format=3 uid="uid://bp124d3nj0srw"]
+
+[ext_resource type="Script" uid="uid://dhoec32g0d0v5" path="res://scripts/shard.gd" id="1"]
+[ext_resource type="Texture2D" uid="uid://dl2yvq88lctje" path="res://assets/shard_placeholder.png" id="2"]
+
+[sub_resource type="CircleShape2D" id="C"]
+radius = 20.0
+
+[node name="Shard" type="Area2D" unique_id=651316106]
+collision_layer = 0
+script = ExtResource("1")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1824613729]
+texture = ExtResource("2")
+offset = Vector2(0, -32)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=2014332801]
+position = Vector2(0, -16)
+shape = SubResource("C")

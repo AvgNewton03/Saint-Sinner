@@ -1,0 +1,93 @@
+[gd_scene format=4 uid="uid://2cv11x275x6c"]
+
+[ext_resource type="PackedScene" uid="uid://dng65hgahaq32" path="res://scenes/boss/witch.tscn" id="r1"]
+[ext_resource type="PackedScene" path="res://scenes/player/player.tscn" id="r2"]
+[ext_resource type="PackedScene" path="res://scenes/player/santa.tscn" id="r3"]
+[ext_resource type="TileSet" path="res://assets/tileset.tres" id="r4"]
+[ext_resource type="Script" uid="uid://7ha38c7nyqm3" path="res://scripts/boss_room.gd" id="r5"]
+[ext_resource type="PackedScene" path="res://scenes/ui/hud.tscn" id="r6"]
+
+[node name="BossRoom" type="Node2D" unique_id=1762347492]
+script = ExtResource("r5")
+
+[node name="World" type="Node2D" parent="." unique_id=566287571]
+y_sort_enabled = true
+
+[node name="Floor" type="TileMapLayer" parent="World" unique_id=1637337302]
+z_index = -1
+tile_map_data = PackedByteArray("AAABAAEAAAAHAAAAAAACAAEAAAAHAAAAAAADAAEAAAAHAAAAAAAEAAEAAAAHAAAAAAAFAAEAAAAHAAAAAAAGAAEAAAAHAAAAAAAHAAEAAAAHAAAAAAAIAAEAAAAHAAAAAAAJAAEAAAAHAAAAAAAKAAEAAAAHAAAAAAALAAEAAAAHAAAAAAAMAAEAAAAHAAAAAAANAAEAAAAHAAAAAAABAAIAAAACAAAAAAACAAIAAAAAAAAAAAADAAIAAAAAAAAAAAAEAAIAAAACAAAAAAAFAAIAAAAAAAAAAAAGAAIAAAABAAAAAAAHAAIAAAABAAAAAAAIAAIAAAABAAAAAAAJAAIAAAAAAAAAAAAKAAIAAAABAAAAAAALAAIAAAABAAAAAAAMAAIAAAACAAAAAAANAAIAAAAAAAAAAAABAAMAAAAGAAAAAAACAAMAAAAAAAAAAAADAAMAAAACAAAAAAAEAAMAAAABAAAAAAAFAAMAAAACAAAAAAAGAAMAAgAAAAAAAAAHAAMAAgABAAAAAAAIAAMAAgACAAAAAAAJAAMAAAACAAAAAAAKAAMAAAABAAAAAAALAAMAAAAAAAAAAAAMAAMAAAAAAAAAAAANAAMAAAAAAAAAAAABAAQAAAAAAAAAAAACAAQAAAABAAAAAAADAAQAAAAAAAAAAAAEAAQAAAABAAAAAAAFAAQAAAAAAAAAAAAGAAQAAgAAAAEAAAAHAAQAAgABAAEAAAAIAAQAAgACAAEAAAAJAAQAAAABAAAAAAAKAAQAAAACAAAAAAALAAQAAAAAAAAAAAAMAAQAAAABAAAAAAANAAQAAAAAAAAAAAABAAUAAAACAAAAAAACAAUAAAABAAAAAAADAAUAAAAAAAAAAAAEAAUAAAAAAAAAAAAFAAUAAAACAAAAAAAGAAUAAgAAAAIAAAAHAAUAAgABAAIAAAAIAAUAAgACAAIAAAAJAAUAAAAAAAAAAAAKAAUAAAACAAAAAAALAAUAAAADAAAAAAAMAAUAAAACAAAAAAANAAUAAAAGAAAAAAABAAYAAAAEAAAAAAACAAYAAAAAAAAAAAADAAYAAAABAAAAAAAEAAYAAAABAAAAAAAFAAYAAAACAAAAAAAGAAYAAAAAAAAAAAAHAAYAAAAGAAAAAAAIAAYAAAAAAAAAAAAJAAYAAAABAAAAAAAKAAYAAAAAAAAAAAALAAYAAAAAAAAAAAAMAAYAAAADAAAAAAANAAYAAAAEAAAAAAA=")
+tile_set = ExtResource("r4")
+
+[node name="Walls" type="TileMapLayer" parent="World" unique_id=1005115311]
+y_sort_enabled = true
+tile_map_data = PackedByteArray("AAAAAAAAAQAFAAAAAAABAAAAAQALAAAAAAACAAAAAQAHAAAAAAADAAAAAQAKAAAAAAAEAAAAAQAJAAAAAAAFAAAAAQAHAAAAAAAGAAAAAQAKAAAAAAAHAAAAAQAIAAAAAAAIAAAAAQAKAAAAAAAJAAAAAQAHAAAAAAAKAAAAAQAJAAAAAAALAAAAAQAKAAAAAAAMAAAAAQAHAAAAAAANAAAAAQALAAAAAAAOAAAAAQAFAAAAAAAAAAEAAQAFAAAAAAAOAAEAAQAFAAAAAAAAAAIAAQAFAAAAAAAEAAIAAQAFAAAAAAAKAAIAAQAFAAAAAAAOAAIAAQAFAAAAAAAAAAMAAQAFAAAAAAAOAAMAAQAFAAAAAAAAAAQAAQAFAAAAAAAOAAQAAQAFAAAAAAAAAAUAAQAFAAAAAAAEAAUAAQAFAAAAAAAKAAUAAQAFAAAAAAAOAAUAAQAFAAAAAAAAAAYAAQAFAAAAAAAOAAYAAQAFAAAAAAAAAAcAAQAFAAAAAAABAAcAAQAAAAAAAAACAAcAAQAAAAAAAAADAAcAAQABAAAAAAAEAAcAAQADAAAAAAAFAAcAAQAAAAAAAAAGAAcAAQABAAAAAAAHAAcAAQAAAAAAAAAIAAcAAQADAAAAAAAJAAcAAQABAAAAAAAKAAcAAQAAAAAAAAALAAcAAQAAAAAAAAAMAAcAAQADAAAAAAANAAcAAQAAAAAAAAAOAAcAAQAFAAAAAAA=")
+tile_set = ExtResource("r4")
+
+[node name="Witch" parent="World" unique_id=1919642576 instance=ExtResource("r1")]
+position = Vector2(480, 188)
+
+[node name="Player" parent="World" unique_id=896624396 instance=ExtResource("r2")]
+position = Vector2(480, 444)
+
+[node name="Santa" parent="World" unique_id=92550336 instance=ExtResource("r3")]
+position = Vector2(352, 444)
+
+[node name="HUD" parent="." unique_id=1165797379 instance=ExtResource("r6")]
+
+[node name="BossUI" type="CanvasLayer" parent="." unique_id=1411972817]
+
+[node name="Name" type="Label" parent="BossUI" unique_id=233976703]
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -200.0
+offset_top = 38.0
+offset_right = 200.0
+offset_bottom = 62.0
+theme_override_colors/font_color = Color(0.85, 0.55, 1, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 5
+text = "THE WITCH"
+horizontal_alignment = 1
+
+[node name="BossBar" type="ProgressBar" parent="BossUI" unique_id=660508710]
+modulate = Color(0.8, 0.4, 1, 1)
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -200.0
+offset_top = 62.0
+offset_right = 200.0
+offset_bottom = 80.0
+max_value = 24.0
+value = 24.0
+show_percentage = false
+
+[node name="Status" type="Label" parent="BossUI" unique_id=828698217]
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -250.0
+offset_top = 82.0
+offset_right = 250.0
+offset_bottom = 106.0
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 5
+theme_override_font_sizes/font_size = 16
+horizontal_alignment = 1
+
+[node name="Hint" type="Label" parent="BossUI" unique_id=1318548367]
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -400.0
+offset_top = -64.0
+offset_right = 400.0
+offset_bottom = -40.0
+theme_override_colors/font_color = Color(1, 0.9, 0.5, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 5
+theme_override_font_sizes/font_size = 16
+horizontal_alignment = 1

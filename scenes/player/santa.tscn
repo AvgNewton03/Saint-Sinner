@@ -1,0 +1,11 @@
+[gd_scene format=3 uid="uid://ch6ll50u0x5mu"]
+
+[ext_resource type="Script" uid="uid://bmwbje4sf7as5" path="res://scripts/santa.gd" id="1"]
+[ext_resource type="Texture2D" uid="uid://bn72ic6lc5eyl" path="res://assets/santa_placeholder.png" id="2"]
+
+[node name="Santa" type="Node2D" unique_id=375285418]
+script = ExtResource("1")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1079058081]
+texture = ExtResource("2")
+offset = Vector2(0, -32)

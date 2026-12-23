@@ -1,0 +1,22 @@
+[gd_scene format=3 uid="uid://1sfpdyhv321o"]
+
+[ext_resource type="Script" uid="uid://bungs663wqnvd" path="res://scripts/lever.gd" id="1"]
+[ext_resource type="Texture2D" uid="uid://byl6okxljoo8s" path="res://assets/lever_placeholder.png" id="2"]
+
+[sub_resource type="CircleShape2D" id="Zone"]
+radius = 28.0
+
+[node name="Lever" type="Node2D" unique_id=315928461]
+script = ExtResource("1")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=87387581]
+texture = ExtResource("2")
+offset = Vector2(0, -32)
+
+[node name="InteractZone" type="Area2D" parent="." unique_id=75287838]
+collision_layer = 4
+collision_mask = 0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="InteractZone" unique_id=943438569]
+position = Vector2(0, -12)
+shape = SubResource("Zone")

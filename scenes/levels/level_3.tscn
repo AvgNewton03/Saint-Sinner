@@ -1,0 +1,119 @@
+[gd_scene format=4 uid="uid://2ufwwke2k138"]
+
+[ext_resource type="Script" uid="uid://bj1yxs5y04riw" path="res://scripts/crystal_song.gd" id="r1"]
+[ext_resource type="PackedScene" path="res://scenes/puzzles/crystal.tscn" id="r2"]
+[ext_resource type="PackedScene" path="res://scenes/puzzles/bell.tscn" id="r3"]
+[ext_resource type="Script" uid="uid://dric42bkdvgej" path="res://scripts/crate_puzzle.gd" id="r4"]
+[ext_resource type="PackedScene" path="res://scenes/puzzles/box.tscn" id="r5"]
+[ext_resource type="PackedScene" path="res://scenes/puzzles/plate.tscn" id="r6"]
+[ext_resource type="PackedScene" path="res://scenes/puzzles/reset_lever.tscn" id="r7"]
+[ext_resource type="PackedScene" path="res://scenes/objects/shard.tscn" id="r8"]
+[ext_resource type="PackedScene" path="res://scenes/objects/door.tscn" id="r9"]
+[ext_resource type="PackedScene" path="res://scenes/objects/note.tscn" id="r10"]
+[ext_resource type="PackedScene" uid="uid://dngiu26cm1xkm" path="res://scenes/enemies/guard.tscn" id="r11"]
+[ext_resource type="PackedScene" path="res://scenes/player/player.tscn" id="r13"]
+[ext_resource type="PackedScene" path="res://scenes/player/santa.tscn" id="r14"]
+[ext_resource type="TileSet" uid="uid://dmoy5eqlxse5j" path="res://assets/tileset.tres" id="r15"]
+[ext_resource type="Script" uid="uid://dy03ff3bnx7h5" path="res://scripts/level.gd" id="r16"]
+[ext_resource type="PackedScene" path="res://scenes/ui/hud.tscn" id="r17"]
+
+[node name="Level3" type="Node2D" unique_id=545360134]
+script = ExtResource("r16")
+
+[node name="World" type="Node2D" parent="." unique_id=892945741]
+y_sort_enabled = true
+
+[node name="Floor" type="TileMapLayer" parent="World" unique_id=287538294]
+z_index = -1
+tile_map_data = PackedByteArray("AAAHAAAAAAAAAAAAAAABAAEAAAAHAAAAAAACAAEAAAAHAAAAAAADAAEAAAAHAAAAAAAEAAEAAAAHAAAAAAAFAAEAAAAHAAAAAAAGAAEAAAAHAAAAAAAHAAEAAAAFAAAAAAAIAAEAAAAHAAAAAAAJAAEAAAAHAAAAAAAKAAEAAAAHAAAAAAALAAEAAAAHAAAAAAAMAAEAAAAHAAAAAAANAAEAAAAHAAAAAAABAAIAAAABAAAAAAACAAIAAAABAAAAAAADAAIAAAACAAAAAAAEAAIAAAAAAAAAAAAFAAIAAgAAAAAAAAAGAAIAAgABAAAAAAAHAAIAAgACAAAAAAAIAAIAAAAAAAAAAAAJAAIAAAABAAAAAAAKAAIAAAABAAAAAAALAAIAAAABAAAAAAAMAAIAAAADAAAAAAANAAIAAAABAAAAAAABAAMAAAAAAAAAAAACAAMAAAAGAAAAAAADAAMAAAABAAAAAAAEAAMAAAAAAAAAAAAFAAMAAgAAAAEAAAAGAAMAAgABAAEAAAAHAAMAAgACAAEAAAAIAAMAAAABAAAAAAAJAAMAAAABAAAAAAAKAAMAAAAAAAAAAAALAAMAAAACAAAAAAAMAAMAAAAGAAAAAAANAAMAAAABAAAAAAABAAQAAAABAAAAAAACAAQAAAAAAAAAAAADAAQAAAAAAAAAAAAEAAQAAAADAAAAAAAFAAQAAgAAAAIAAAAGAAQAAgABAAIAAAAHAAQAAgACAAIAAAAIAAQAAAABAAAAAAAJAAQAAAAAAAAAAAAKAAQAAAAAAAAAAAALAAQAAAAAAAAAAAAMAAQAAAAAAAAAAAANAAQAAAAAAAAAAAABAAUAAAABAAAAAAACAAUAAAAAAAAAAAADAAUAAAAAAAAAAAAEAAUAAAAAAAAAAAAFAAUAAAAAAAAAAAAGAAUAAAAAAAAAAAAHAAUAAAACAAAAAAAIAAUAAAABAAAAAAAJAAUAAAABAAAAAAAKAAUAAAAAAAAAAAALAAUAAAAAAAAAAAAMAAUAAAAAAAAAAAANAAUAAAAAAAAAAAABAAYAAAAEAAAAAAACAAYAAAAAAAAAAAADAAYAAAAAAAAAAAAEAAYAAAAAAAAAAAAFAAYAAAABAAAAAAAGAAYAAAABAAAAAAAHAAYAAAABAAAAAAAIAAYAAAAAAAAAAAAJAAYAAAABAAAAAAAKAAYAAAACAAAAAAALAAYAAAAAAAAAAAAMAAYAAAAAAAAAAAANAAYAAAAEAAAAAAA=")
+tile_set = ExtResource("r15")
+
+[node name="Walls" type="TileMapLayer" parent="World" unique_id=287345804]
+y_sort_enabled = true
+tile_map_data = PackedByteArray("AAAAAAAAAQAFAAAAAAABAAAAAQALAAAAAAACAAAAAQAHAAAAAAADAAAAAQAJAAAAAAAEAAAAAQAIAAAAAAAFAAAAAQAGAAAAAAAGAAAAAQAHAAAAAAAIAAAAAQAHAAAAAAAJAAAAAQAGAAAAAAAKAAAAAQAIAAAAAAALAAAAAQAJAAAAAAAMAAAAAQAHAAAAAAANAAAAAQALAAAAAAAOAAAAAQAFAAAAAAAAAAEAAQAFAAAAAAAIAAEAAQAFAAAAAAAJAAEAAQAFAAAAAAAKAAEAAQAFAAAAAAALAAEAAQAFAAAAAAAMAAEAAQAFAAAAAAANAAEAAQAFAAAAAAAOAAEAAQAFAAAAAAAAAAIAAQAFAAAAAAAIAAIAAQAFAAAAAAALAAIAAQAFAAAAAAAMAAIAAQAFAAAAAAAOAAIAAQAFAAAAAAAAAAMAAQAFAAAAAAAIAAMAAQAFAAAAAAAOAAMAAQAFAAAAAAAAAAQAAQAFAAAAAAAMAAQAAQAFAAAAAAAOAAQAAQAFAAAAAAAAAAUAAQAFAAAAAAAIAAUAAQAFAAAAAAALAAUAAQAFAAAAAAAMAAUAAQAFAAAAAAAOAAUAAQAFAAAAAAAAAAYAAQAFAAAAAAAIAAYAAQAFAAAAAAAOAAYAAQAFAAAAAAAAAAcAAQAFAAAAAAABAAcAAQAAAAAAAAACAAcAAQAEAAAAAAADAAcAAQABAAAAAAAEAAcAAQADAAAAAAAFAAcAAQAAAAAAAAAGAAcAAQABAAAAAAAHAAcAAQAJAAAAAAAIAAcAAQADAAAAAAAJAAcAAQABAAAAAAAKAAcAAQAAAAAAAAALAAcAAQAAAAAAAAAMAAcAAQAEAAAAAAANAAcAAQAAAAAAAAAOAAcAAQAFAAAAAAA=")
+tile_set = ExtResource("r15")
+
+[node name="Bells" type="Node2D" parent="World" unique_id=1574885288]
+y_sort_enabled = true
+script = ExtResource("r1")
+
+[node name="Crystal0" parent="World/Bells" unique_id=1224095367 instance=ExtResource("r2")]
+position = Vector2(160, 188)
+color = Color(1, 0.25, 0.25, 1)
+
+[node name="Crystal1" parent="World/Bells" unique_id=1771637830 instance=ExtResource("r2")]
+position = Vector2(288, 188)
+id = 1
+color = Color(0.3, 1, 0.35, 1)
+
+[node name="Crystal2" parent="World/Bells" unique_id=1406448319 instance=ExtResource("r2")]
+position = Vector2(160, 380)
+id = 2
+color = Color(0.3, 0.55, 1, 1)
+
+[node name="Crystal3" parent="World/Bells" unique_id=1803822972 instance=ExtResource("r2")]
+position = Vector2(288, 380)
+id = 3
+color = Color(1, 0.9, 0.2, 1)
+
+[node name="Bell" parent="World/Bells" unique_id=1514164902 instance=ExtResource("r3")]
+position = Vector2(224, 252)
+
+[node name="Crates" type="Node2D" parent="World" unique_id=1440165804]
+y_sort_enabled = true
+script = ExtResource("r4")
+solved_text = "Both plates sink. The last seal on the great door weakens."
+
+[node name="Box0" parent="World/Crates" unique_id=1712236780 instance=ExtResource("r5")]
+position = Vector2(800, 224)
+
+[node name="Box1" parent="World/Crates" unique_id=1331134865 instance=ExtResource("r5")]
+position = Vector2(672, 224)
+
+[node name="Plate0" parent="World/Crates" unique_id=176029 instance=ExtResource("r6")]
+position = Vector2(608, 416)
+
+[node name="Plate1" parent="World/Crates" unique_id=1932972783 instance=ExtResource("r6")]
+position = Vector2(864, 416)
+
+[node name="ResetLever" parent="World" unique_id=1364801114 node_paths=PackedStringArray("puzzle") instance=ExtResource("r7")]
+position = Vector2(416, 444)
+puzzle = NodePath("../Crates")
+
+[node name="Shard" parent="World" unique_id=202707317 node_paths=PackedStringArray("hidden_until") instance=ExtResource("r8")]
+position = Vector2(416, 252)
+hidden_until = NodePath("../Bells")
+
+[node name="Door" parent="World" unique_id=700343930 node_paths=PackedStringArray("requirements") instance=ExtResource("r9")]
+position = Vector2(480, 64)
+requirements = [NodePath("../Shard"), NodePath("../Crates")]
+lockpick_pins = 5
+lockpick_zone = 36.0
+lockpick_speed = 1.05
+next_scene = "res://scenes/levels/boss_room.tscn"
+
+[node name="NoteBells" parent="World" unique_id=1413577175 instance=ExtResource("r10")]
+position = Vector2(96, 252)
+text = "\"The crystals remember a song. Ring the bell and they will sing it - once. Every verse is longer than the last.\""
+
+[node name="NoteBoss" parent="World" unique_id=26631929 instance=ExtResource("r10")]
+position = Vector2(352, 380)
+text = "\"Beyond this door she waits. Santa will fight beside you once all three shards are whole.\""
+
+[node name="GuardA" parent="World" unique_id=670264150 instance=ExtResource("r11")]
+position = Vector2(96, 444)
+patrol = Vector2(384, 0)
+speed = 100.0
+
+[node name="GuardB" parent="World" unique_id=1750746122 instance=ExtResource("r11")]
+position = Vector2(480, 188)
+patrol = Vector2(0, 192)
+speed = 80.0
+
+[node name="Player" parent="World" unique_id=760547517 instance=ExtResource("r13")]
+position = Vector2(224, 124)
+
+[node name="Santa" parent="World" unique_id=1661641256 instance=ExtResource("r14")]
+position = Vector2(288, 124)
+
+[node name="HUD" parent="." unique_id=891967622 instance=ExtResource("r17")]

@@ -1,0 +1,33 @@
+[gd_scene format=3 uid="uid://dng65hgahaq32"]
+
+[ext_resource type="Script" uid="uid://cdk0djti74b5u" path="res://scripts/witch.gd" id="1"]
+[ext_resource type="Texture2D" uid="uid://d0ogp4da4tl6d" path="res://assets/witch_placeholder.png" id="2"]
+
+[sub_resource type="RectangleShape2D" id="Body"]
+size = Vector2(44, 20)
+
+[sub_resource type="CircleShape2D" id="Hurt"]
+radius = 30.0
+
+[node name="Witch" type="CharacterBody2D" unique_id=886333977 groups=["enemy"]]
+collision_layer = 2
+motion_mode = 1
+script = ExtResource("1")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=94436732]
+texture = ExtResource("2")
+offset = Vector2(0, -48)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=757215286]
+position = Vector2(0, -10)
+shape = SubResource("Body")
+
+[node name="Hurt" type="Area2D" parent="." unique_id=1689513584]
+collision_layer = 0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Hurt" unique_id=910781956]
+position = Vector2(0, -30)
+shape = SubResource("Hurt")
+
+[node name="StateTimer" type="Timer" parent="." unique_id=976108267]
+one_shot = true

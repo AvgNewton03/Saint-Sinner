@@ -1,0 +1,66 @@
+[gd_scene format=3 uid="uid://guulitb54clq"]
+
+[ext_resource type="Script" uid="uid://bwps1f1fnkxdn" path="res://scripts/main_menu.gd" id="1"]
+
+[node name="MainMenu" type="Control" unique_id=524479623]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1")
+
+[node name="BG" type="ColorRect" parent="." unique_id=1210808966]
+layout_mode = 0
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.07, 0.09, 0.18, 1)
+
+[node name="VBox" type="VBoxContainer" parent="." unique_id=757193974]
+layout_mode = 0
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -260.0
+offset_top = -190.0
+offset_right = 260.0
+offset_bottom = 190.0
+theme_override_constants/separation = 14
+
+[node name="Title" type="Label" parent="VBox" unique_id=700857527]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.85, 0.35, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 10
+theme_override_font_sizes/font_size = 52
+text = "SAINT & SINNER"
+horizontal_alignment = 1
+
+[node name="Sub" type="Label" parent="VBox" unique_id=317393863]
+layout_mode = 2
+theme_override_font_sizes/font_size = 18
+text = "Santa needs a thief. Christmas needs a miracle."
+horizontal_alignment = 1
+
+[node name="Start" type="Button" parent="VBox" unique_id=1073883633]
+custom_minimum_size = Vector2(0, 48)
+layout_mode = 2
+theme_override_font_sizes/font_size = 22
+text = "Break In"
+
+[node name="Quit" type="Button" parent="VBox" unique_id=699832620]
+custom_minimum_size = Vector2(0, 40)
+layout_mode = 2
+text = "Quit"
+
+[node name="Controls" type="Label" parent="VBox" unique_id=339906008]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.75, 0.8, 0.9, 1)
+theme_override_font_sizes/font_size = 15
+text = "WASD / Arrows - move   E - interact   Space - attack   Shift - dash
+Push crates by walking into them. Mistakes cost time."
+horizontal_alignment = 1

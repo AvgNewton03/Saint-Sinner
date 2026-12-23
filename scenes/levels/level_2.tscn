@@ -1,0 +1,97 @@
+[gd_scene format=4 uid="uid://cow0srnqmi40c"]
+
+[ext_resource type="Script" uid="uid://dric42bkdvgej" path="res://scripts/crate_puzzle.gd" id="r1"]
+[ext_resource type="PackedScene" path="res://scenes/puzzles/box.tscn" id="r2"]
+[ext_resource type="PackedScene" path="res://scenes/puzzles/plate.tscn" id="r3"]
+[ext_resource type="PackedScene" path="res://scenes/puzzles/reset_lever.tscn" id="r4"]
+[ext_resource type="PackedScene" path="res://scenes/puzzles/code_lock.tscn" id="r5"]
+[ext_resource type="PackedScene" path="res://scenes/objects/shard.tscn" id="r6"]
+[ext_resource type="PackedScene" path="res://scenes/objects/door.tscn" id="r7"]
+[ext_resource type="PackedScene" path="res://scenes/objects/note.tscn" id="r8"]
+[ext_resource type="PackedScene" uid="uid://dngiu26cm1xkm" path="res://scenes/enemies/guard.tscn" id="r9"]
+[ext_resource type="PackedScene" path="res://scenes/player/player.tscn" id="r11"]
+[ext_resource type="PackedScene" path="res://scenes/player/santa.tscn" id="r12"]
+[ext_resource type="TileSet" uid="uid://dmoy5eqlxse5j" path="res://assets/tileset.tres" id="r13"]
+[ext_resource type="Script" uid="uid://dy03ff3bnx7h5" path="res://scripts/level.gd" id="r14"]
+[ext_resource type="PackedScene" path="res://scenes/ui/hud.tscn" id="r15"]
+
+[node name="Level2" type="Node2D" unique_id=978668296]
+script = ExtResource("r14")
+
+[node name="World" type="Node2D" parent="." unique_id=1327191370]
+y_sort_enabled = true
+
+[node name="Floor" type="TileMapLayer" parent="World" unique_id=1377124196]
+z_index = -1
+tile_map_data = PackedByteArray("AAAHAAAAAAAAAAAAAAABAAEAAAAHAAAAAAACAAEAAAAHAAAAAAADAAEAAAAHAAAAAAAEAAEAAAAHAAAAAAAFAAEAAAAHAAAAAAAGAAEAAAAHAAAAAAAHAAEAAAAHAAAAAAAIAAEAAAAHAAAAAAAJAAEAAAAHAAAAAAAKAAEAAAAHAAAAAAALAAEAAAAHAAAAAAAMAAEAAAAHAAAAAAANAAEAAAAHAAAAAAABAAIAAAABAAAAAAACAAIAAAAAAAAAAAADAAIAAAAAAAAAAAAEAAIAAAACAAAAAAAFAAIAAAAAAAAAAAAGAAIAAAABAAAAAAAHAAIAAAACAAAAAAAIAAIAAAAAAAAAAAAJAAIAAAABAAAAAAAKAAIAAAABAAAAAAALAAIAAAAAAAAAAAAMAAIAAAAAAAAAAAANAAIAAAABAAAAAAABAAMAAgAAAAAAAAACAAMAAgABAAAAAAADAAMAAgACAAAAAAAEAAMAAAAAAAAAAAAFAAMAAAAAAAAAAAAGAAMAAAABAAAAAAAHAAMAAAAGAAAAAAAIAAMAAAABAAAAAAAJAAMAAAACAAAAAAAKAAMAAAAAAAAAAAALAAMAAAABAAAAAAAMAAMAAAAAAAAAAAANAAMAAAAAAAAAAAABAAQAAgAAAAEAAAACAAQAAgABAAEAAAADAAQAAgACAAEAAAAEAAQAAAAAAAAAAAAFAAQAAAAAAAAAAAAGAAQAAAAAAAAAAAAHAAQAAAAAAAAAAAAIAAQAAAACAAAAAAAJAAQAAAAAAAAAAAAKAAQAAAACAAAAAAALAAQAAAACAAAAAAAMAAQAAAAAAAAAAAANAAQAAAAAAAAAAAABAAUAAgAAAAIAAAACAAUAAgABAAIAAAADAAUAAgACAAIAAAAEAAUAAAAGAAAAAAAFAAUAAAAAAAAAAAAGAAUAAAABAAAAAAAHAAUAAAAAAAAAAAAIAAUAAAABAAAAAAAJAAUAAAACAAAAAAAKAAUAAAAAAAAAAAALAAUAAAAAAAAAAAAMAAUAAAAAAAAAAAANAAUAAAABAAAAAAABAAYAAAAEAAAAAAACAAYAAAAAAAAAAAADAAYAAAABAAAAAAAEAAYAAAAGAAAAAAAFAAYAAAAAAAAAAAAGAAYAAAAAAAAAAAAHAAYAAAABAAAAAAAIAAYAAAAAAAAAAAAJAAYAAAABAAAAAAAKAAYAAAAAAAAAAAALAAYAAAABAAAAAAAMAAYAAAAGAAAAAAANAAYAAAAEAAAAAAA=")
+tile_set = ExtResource("r13")
+
+[node name="Walls" type="TileMapLayer" parent="World" unique_id=382695186]
+y_sort_enabled = true
+tile_map_data = PackedByteArray("AAAAAAAAAQAFAAAAAAABAAAAAQAHAAAAAAACAAAAAQAIAAAAAAADAAAAAQAAAAAAAAAEAAAAAQAKAAAAAAAFAAAAAQAHAAAAAAAGAAAAAQAGAAAAAAAIAAAAAQAKAAAAAAAJAAAAAQAIAAAAAAAKAAAAAQAHAAAAAAALAAAAAQACAAAAAAAMAAAAAQAIAAAAAAANAAAAAQAHAAAAAAAOAAAAAQAFAAAAAAAAAAEAAQAFAAAAAAAIAAEAAQAFAAAAAAAJAAEAAQAFAAAAAAAOAAEAAQAFAAAAAAAAAAIAAQAFAAAAAAAIAAIAAQAFAAAAAAAJAAIAAQAFAAAAAAAKAAIAAQAFAAAAAAALAAIAAQAFAAAAAAAOAAIAAQAFAAAAAAAAAAMAAQAFAAAAAAAOAAMAAQAFAAAAAAAAAAQAAQAFAAAAAAAIAAQAAQAFAAAAAAAOAAQAAQAFAAAAAAAAAAUAAQAFAAAAAAAIAAUAAQAFAAAAAAALAAUAAQAFAAAAAAAMAAUAAQAFAAAAAAANAAUAAQAFAAAAAAAOAAUAAQAFAAAAAAAAAAYAAQAFAAAAAAAIAAYAAQAFAAAAAAAOAAYAAQAFAAAAAAAAAAcAAQAFAAAAAAABAAcAAQAAAAAAAAACAAcAAQAAAAAAAAADAAcAAQAEAAAAAAAEAAcAAQADAAAAAAAFAAcAAQAAAAAAAAAGAAcAAQALAAAAAAAHAAcAAQAAAAAAAAAIAAcAAQADAAAAAAAJAAcAAQABAAAAAAAKAAcAAQAAAAAAAAALAAcAAQAJAAAAAAAMAAcAAQADAAAAAAANAAcAAQAAAAAAAAAOAAcAAQAFAAAAAAA=")
+tile_set = ExtResource("r13")
+
+[node name="Vault" type="Node2D" parent="World" unique_id=2111512094]
+y_sort_enabled = true
+script = ExtResource("r1")
+
+[node name="Box0" parent="World/Vault" unique_id=71098281 instance=ExtResource("r2")]
+position = Vector2(672, 288)
+
+[node name="Box1" parent="World/Vault" unique_id=486512039 instance=ExtResource("r2")]
+position = Vector2(800, 224)
+
+[node name="Box2" parent="World/Vault" unique_id=1039000908 instance=ExtResource("r2")]
+position = Vector2(800, 160)
+
+[node name="Plate0" parent="World/Vault" unique_id=2019814717 instance=ExtResource("r3")]
+position = Vector2(800, 416)
+
+[node name="Plate1" parent="World/Vault" unique_id=1128244008 instance=ExtResource("r3")]
+position = Vector2(608, 416)
+
+[node name="Plate2" parent="World/Vault" unique_id=1331424145 instance=ExtResource("r3")]
+position = Vector2(864, 416)
+
+[node name="ResetLever" parent="World" unique_id=299802923 node_paths=PackedStringArray("puzzle") instance=ExtResource("r4")]
+position = Vector2(480, 316)
+puzzle = NodePath("../Vault")
+
+[node name="CodeLock" parent="World" unique_id=433782710 instance=ExtResource("r5")]
+position = Vector2(352, 124)
+code = "3421"
+
+[node name="Shard" parent="World" unique_id=306253864 node_paths=PackedStringArray("hidden_until") instance=ExtResource("r6")]
+position = Vector2(160, 316)
+hidden_until = NodePath("../Vault")
+
+[node name="Door" parent="World" unique_id=798656400 node_paths=PackedStringArray("requirements") instance=ExtResource("r7")]
+position = Vector2(480, 64)
+requirements = [NodePath("../Shard"), NodePath("../CodeLock")]
+needs_lockpick = false
+next_scene = "res://scenes/levels/level_3.tscn"
+
+[node name="NoteCode" parent="World" unique_id=212523379 instance=ExtResource("r8")]
+position = Vector2(416, 188)
+text = "Carved into the floor: \"Four watchers guard the vault. Count them in order - the windows, the flames, the banners, the wreaths.\""
+
+[node name="NoteDecoy" parent="World" unique_id=1477150155 instance=ExtResource("r8")]
+position = Vector2(416, 444)
+text = "A note in the witch's scrawl: \"Vault code is 7731. Do NOT lose this again.\" ...suspiciously easy to find."
+
+[node name="NoteCrates" parent="World" unique_id=1320700668 instance=ExtResource("r8")]
+position = Vector2(480, 188)
+text = "\"Crates only move one way: forward. Jam one in a corner and only the blue lever can save you - at a price.\""
+
+[node name="Guard" parent="World" unique_id=2057435627 instance=ExtResource("r9")]
+position = Vector2(288, 188)
+patrol = Vector2(0, 256)
+speed = 85.0
+
+[node name="Player" parent="World" unique_id=1014788920 instance=ExtResource("r11")]
+position = Vector2(96, 124)
+
+[node name="Santa" parent="World" unique_id=589106472 instance=ExtResource("r12")]
+position = Vector2(96, 188)
+
+[node name="HUD" parent="." unique_id=1790546277 instance=ExtResource("r15")]
